@@ -1,19 +1,32 @@
 # RAMen connector (MCP)
 
-[RAMen](https://getramenai.com) is one memory for all your AI apps. It saves what you tell them (your people, your
-work, your rules, how you like answers) and looks it up when it matters, with a receipt for every note: your own
-words, the date and the app. Long chats can be saved and continued in a fresh chat, in any app.
+[![RAMen MCP connector](https://glama.ai/mcp/connectors/io.github.MatthewLeibel/ramen/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.MatthewLeibel/ramen)
 
-This package connects RAMen to any app that runs MCP servers on your computer: Claude Desktop, Cursor, VS Code,
-Windsurf, Zed, Cline, Codex, Gemini CLI and others. It signs in with your RAMen license key and passes each request
-to RAMen's hosted service, where all of RAMen runs. It has no dependencies.
+[RAMen](https://getramenai.com) is one memory for all your AI apps: it saves what you tell them and looks it up when
+it matters, with a receipt for every note. Long chats can be saved and continued fresh, in any app.
+
+This repository connects RAMen to Gemini CLI and Google Antigravity (one line each, sign-in in the browser), and to any
+app that runs MCP servers on your computer: Claude Desktop, Cursor, VS Code, Windsurf, Zed, Cline, Codex and others.
+Everything goes to RAMen's hosted service. No dependencies.
 
 ## 1. Get a license key
 
-Get a free key at [getramenai.com](https://getramenai.com). RAMen Free keeps up to 50 notes, 3 saved chats a month
-and 2 connected apps. RAMen Pro is $1.99 a month, with a 14-day trial of everything.
+Get a free key at [getramenai.com](https://getramenai.com). RAMen Free: 50 notes, 3 must-know facts, 3 chat saves a
+month and 2 apps. RAMen Pro: $1.99 a month, with a 14-day trial.
 
 ## 2. Add it to your app
+
+Gemini CLI: install it, then type `/mcp auth ramen` in Gemini CLI and sign in in the browser.
+
+```
+gemini extensions install https://github.com/MatthewLeibel/ramen-mcp
+```
+
+Google Antigravity: install it, then sign in in the browser when the plugin asks.
+
+```
+agy plugin install https://github.com/MatthewLeibel/ramen-mcp
+```
 
 Claude Desktop (`claude_desktop_config.json`), Cursor (`.cursor/mcp.json`), Windsurf, Cline and most others:
 
@@ -46,7 +59,8 @@ install the [RAMen plugin](https://github.com/MatthewLeibel/ramen-plugins).
 Apps that connect to remote MCP servers themselves (claude.ai, ChatGPT and others) don't need this package: add
 `https://ramen-online.matthewsleibel.workers.dev/mcp` and sign in with your key in the browser.
 
-Needs Node.js 18.18 or later.
+The apps that start this package with `npx` need Node.js 18.18 or later. Gemini CLI and Antigravity connect straight to
+RAMen and run nothing from it.
 
 ## Tools
 
@@ -60,7 +74,10 @@ Needs Node.js 18.18 or later.
 | `resume_thread` | Continues a saved chat in a fresh one |
 | `recall_thread` | Finds a detail in a saved chat |
 
-See, edit and delete everything on your RAMen page: [getramenai.com](https://getramenai.com).
+See, edit and delete everything on your RAMen page: [ramen-online.matthewsleibel.workers.dev/app](https://ramen-online.matthewsleibel.workers.dev/app).
+
+More from RAMen: [free tools](https://getramenai.com/tools/) that turn an answer from ChatGPT, Claude or Gemini into a Word
+file, a PDF, an Excel table, slides, a calendar or flashcards, right in your browser.
 
 ## Settings
 
@@ -83,7 +100,7 @@ Support: support@getramenai.com.
 
 ## Test
 
-`npm run test:offline` checks the connector without a key or network (it starts, lists the 7 tools and asks for the key on use); CI runs it on Node 18 to 24. `RAMEN_LICENSE_KEY=your-key npm test` starts the connector, lists the tools and runs two read-only tools against RAMen.
+`npm run test:offline` checks the connector without a key or network (it starts, lists the 7 tools and asks for the key on use); CI runs it on Node 18 to 24, and checks the extension files with Gemini CLI's own validator. `RAMEN_LICENSE_KEY=your-key npm test` starts the connector, lists the tools and runs two read-only tools against RAMen.
 
 ## License
 

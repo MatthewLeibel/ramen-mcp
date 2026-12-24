@@ -8,7 +8,7 @@ import { homedir, platform } from "node:os";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 
-const VERSION = "1.0.1";
+const VERSION = "1.1.0";
 const BASE = (process.env.RAMEN_SERVER || "https://ramen-online.matthewsleibel.workers.dev").replace(/\/+$/, "");
 const MCP_URL = `${BASE}/mcp`;
 const REDIRECT = "http://localhost/ramen-mcp/callback";

@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "ramen": {
+      "serverUrl": "https://ramen-online.matthewsleibel.workers.dev/mcp"
+    }
+  }
+}

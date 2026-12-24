@@ -1,0 +1,21 @@
+name: Clients
+# The real apps check the files they install: Gemini CLI its extension, Antigravity its plugin. No key, no sign-in.
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  gemini-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm install --global --ignore-scripts @google/gemini-cli
+      - run: gemini --version
+      - run: gemini extensions validate .
+      - run: mkdir -p "$RUNNER_TEMP/home" && HOME="$RUNNER_TEMP/home" gemini extensions install --consent "$GITHUB_WORKSPACE"
+      - run: HOME="$RUNNER_TEMP/home" gemini extensions list

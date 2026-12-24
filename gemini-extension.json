@@ -1,0 +1,11 @@
+{
+  "name": "ramen",
+  "version": "1.1.0",
+  "description": "One memory for Gemini, ChatGPT, Claude and your other AI apps. Long chats go on in a fresh one, and you can see, edit or delete every note.",
+  "mcpServers": {
+    "ramen": {
+      "httpUrl": "https://ramen-online.matthewsleibel.workers.dev/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
