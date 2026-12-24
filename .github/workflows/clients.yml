@@ -1,0 +1,23 @@
+name: Clients
+# The real apps check the files they install: Gemini CLI its extension, Antigravity its plugin. No key, no sign-in.
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  gemini-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm install --global --ignore-scripts @google/gemini-cli
+      - run: gemini --version
+      - run: gemini extensions validate .
+      # the way people install it: from GitHub
+      - run: gemini extensions install https://github.com/MatthewLeibel/ramen-mcp --ref "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" --consent
+        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+      - run: gemini extensions list
