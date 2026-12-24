@@ -1,0 +1,17 @@
+name: Antigravity once
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  agy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: curl -fsSL https://antigravity.google/cli/install.sh -o "$RUNNER_TEMP/i.sh" && head -c 1500 "$RUNNER_TEMP/i.sh" && bash "$RUNNER_TEMP/i.sh" < /dev/null
+      - run: ls -la ~/.local/bin; ~/.local/bin/agy --version < /dev/null
+      - run: ~/.local/bin/agy plugin validate --strict . < /dev/null
+        continue-on-error: true
+      - run: ~/.local/bin/agy plugin validate --json . < /dev/null
+        continue-on-error: true
+      - run: npm install --global --ignore-scripts @google/gemini-cli && gemini extensions install https://github.com/MatthewLeibel/ramen-mcp --ref "$GITHUB_HEAD_REF" --consent && (timeout 60 gemini mcp list < /dev/null || true)

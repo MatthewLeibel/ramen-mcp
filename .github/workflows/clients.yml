@@ -17,5 +17,7 @@ jobs:
       - run: npm install --global --ignore-scripts @google/gemini-cli
       - run: gemini --version
       - run: gemini extensions validate .
-      - run: mkdir -p "$RUNNER_TEMP/home" && HOME="$RUNNER_TEMP/home" gemini extensions install --consent "$GITHUB_WORKSPACE"
-      - run: HOME="$RUNNER_TEMP/home" gemini extensions list
+      # the way people install it: from GitHub
+      - run: gemini extensions install https://github.com/MatthewLeibel/ramen-mcp --ref "${GITHUB_HEAD_REF:-$GITHUB_REF_NAME}" --consent
+        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+      - run: gemini extensions list
