@@ -1,5 +1,7 @@
 # RAMen connector (MCP)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-matthewleibel-ramen-mcp-22aef46c/badge.svg)](https://www.tensorblock.co/mcp/servers/github-matthewleibel-ramen-mcp-22aef46c)
+
 [![RAMen MCP connector](https://glama.ai/mcp/connectors/io.github.MatthewLeibel/ramen/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.MatthewLeibel/ramen)
 
 [RAMen](https://getramenai.com) is one memory for all your AI apps: it saves what you tell them and looks it up when
